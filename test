@@ -1,0 +1,165 @@
+# -*- coding: utf-8 -*-
+"""
+Test de Estilo de Comunicación
+Basado en el cuestionario de 12 preguntas.
+"""
+
+# Diccionario de preguntas y opciones
+preguntas = [
+    {
+        "texto": "1. En una reunión social grande, lo más probable es que:",
+        "opciones": {
+            "a": "Interactúes con muchas personas diferentes, incluyendo desconocidos.",
+            "b": "Hables principalmente uno a uno con personas que ya conoces.",
+            "c": "Aproveches la oportunidad para establecer contactos importantes.",
+            "d": "Te retires tan pronto como sea educado hacerlo."
+        },
+        "puntaje": {"a": "I", "b": "R", "c": "D", "d": "P"}
+    },
+    {
+        "texto": "2. Cuando llegas por primera vez a una reunión, generalmente estás...",
+        "opciones": {
+            "a": "Un poco tarde e intentas entrar por detrás sin ser notado/a.",
+            "b": "Intencionalmente un poco tarde, te gusta llegar cuando las cosas ya han comenzado.",
+            "c": "Llegas justo a tiempo y te impacientas si la reunión comienza tarde.",
+            "d": "Llegas temprano para poder estar listo/a y organizado/a cuando comienza la reunión."
+        },
+        "puntaje": {"a": "R", "b": "I", "c": "D", "d": "P"}
+    },
+    {
+        "texto": "3. De estas cuatro características de personalidad, consideras que tu más fuerte es:",
+        "opciones": {
+            "a": "Compasión.",
+            "b": "Asertividad.",
+            "c": "Imaginación.",
+            "d": "Persistencia."
+        },
+        "puntaje": {"a": "R", "b": "D", "c": "I", "d": "P"}
+    },
+    {
+        "texto": "4. La afirmación que describe más acertadamente quién eres es:",
+        "opciones": {
+            "a": "Sensato/a y frugal.",
+            "b": "Racional y rápido/a de mente.",
+            "c": "Sensible y confiable.",
+            "d": "Creativo/a y enérgico/a."
+        },
+        "puntaje": {"a": "P", "b": "D", "c": "R", "d": "I"}
+    },
+    {
+        "texto": "5. ¿Qué te atrae más?",
+        "opciones": {
+            "a": "Tomar acción en un riesgo calculado.",
+            "b": "Crear relaciones humanas armoniosas.",
+            "c": "Descubrir el secreto detrás de un misterio complejo.",
+            "d": "Asistir a un evento social emocionante."
+        },
+        "puntaje": {"a": "D", "b": "R", "c": "P", "d": "I"}
+    },
+    {
+        "texto": "6. La interacción nueva y no rutinaria con otros:",
+        "opciones": {
+            "a": "...normalmente te estimula y te llena de energía.",
+            "b": "...te revitaliza, si tienes una conexión especial con alguien en el proceso.",
+            "c": "...te agota y no tienes miedo de hacerlo saber a las personas.",
+            "d": "...te agota, por lo que te retiras silenciosamente cuando nadie está mirando."
+        },
+        "puntaje": {"a": "I", "b": "R", "c": "D", "d": "P"}
+    },
+    {
+        "texto": "7. Cuando realizas proyectos en grupo, ¿qué parte del proceso es más importante para ti?",
+        "opciones": {
+            "a": "Crear relaciones con las personas.",
+            "b": "Resolver quién desempeñará qué papel en el proyecto.",
+            "c": "Organizar la forma en que se realizará el proyecto.",
+            "d": "Asegurarte de que el proceso sea divertido y emocionante."
+        },
+        "puntaje": {"a": "I", "b": "D", "c": "P", "d": "R"}
+    },
+    {
+        "texto": "8. ¿Cuál descripción se ajusta más a ti?",
+        "opciones": {
+            "a": "Trabajador/a y ambicioso/a.",
+            "b": "Animado/a y sociable.",
+            "c": "Enfocado/a y eficiente.",
+            "d": "Cooperativo/a y amable."
+        },
+        "puntaje": {"a": "D", "b": "I", "c": "P", "d": "R"}
+    },
+    {
+        "texto": "9. La mayor parte del tiempo, cuando trabajas, prefieres:",
+        "opciones": {
+            "a": "Hacer tu trabajo tranquilamente por tu cuenta.",
+            "b": "Ser parte integral de un equipo que trabaja en conjunto.",
+            "c": "Influenciar al equipo en nuevas y creativas direcciones.",
+            "d": "Ser el líder y estructurador del equipo."
+        },
+        "puntaje": {"a": "P", "b": "R", "c": "I", "d": "D"}
+    },
+    {
+        "texto": "10. ¿Qué es más admirable?",
+        "opciones": {
+            "a": "La capacidad de organizarse y ser metódico/a.",
+            "b": "La capacidad de tomar el control en una situación caótica.",
+            "c": "La capacidad de motivar a otros para que tengan éxito.",
+            "d": "La capacidad de hacer que las personas se sientan cómodas e incluidas."
+        },
+        "puntaje": {"a": "P", "b": "D", "c": "I", "d": "R"}
+    },
+    {
+        "texto": "11. En términos de comedia, me identifico más estrechamente con las personas que pueden:",
+        "opciones": {
+            "a": "...contar una historia divertida y conmovedora.",
+            "b": "...contar un buen chiste.",
+            "c": "...crear grandes personajes a través del movimiento, la voz, el vestuario, etc.",
+            "d": "...contar un ingenioso juego de palabras."
+        },
+        "puntaje": {"a": "R", "b": "D", "c": "I", "d": "P"}
+    },
+    {
+        "texto": "12. Si surge un conflicto entre un amigo/a y yo, mi primera reacción es:",
+        "opciones": {
+            "a": "...asegurarme de que entienda mi posición sobre las cosas.",
+            "b": "...asegurarme de que la relación no se dañe.",
+            "c": "...evitar a esa persona por un tiempo.",
+            "d": "...encontrar un compromiso donde ambos obtengamos al menos parte de lo que queremos."
+        },
+        "puntaje": {"a": "D", "b": "R", "c": "P", "d": "I"}
+    }
+]
+
+# Inicializar conteo de estilos
+conteo = {"I": 0, "D": 0, "R": 0, "P": 0}
+
+print("=== TEST DE ESTILO DE COMUNICACIÓN ===")
+print("Elige la opción (a/b/c/d) que más se asemeje a ti:\n")
+
+# Iterar por las preguntas
+for p in preguntas:
+    print(p["texto"])
+    for k, v in p["opciones"].items():
+        print(f"  {k}. {v}")
+    resp = ""
+    while resp not in ["a", "b", "c", "d"]:
+        resp = input("Tu respuesta (a/b/c/d): ").lower().strip()
+    estilo = p["puntaje"][resp]
+    conteo[estilo] += 1
+    print()
+
+# Mostrar resultados
+print("=== RESULTADOS ===")
+print("Totales:")
+for estilo, valor in conteo.items():
+    print(f"{estilo}: {valor}")
+
+dominante = max(conteo, key=conteo.get)
+print(f"\nTu estilo de comunicación dominante es: {dominante}")
+
+# Breve descripción opcional
+descripciones = {
+    "I": "Interactivo/a: comunicativo/a, entusiasta, sociable.",
+    "D": "Directo/a: asertivo/a, decidido/a, orientado/a a resultados.",
+    "R": "Relacional: confiable, armonioso/a, orientado/a a las personas.",
+    "P": "Prudente/Planificador: reflexivo/a, organizado/a, meticuloso/a."
+}
+print(f"Descripción: {descripciones[dominante]}")
